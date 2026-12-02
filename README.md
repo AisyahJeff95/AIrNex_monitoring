@@ -26,3 +26,38 @@ python run.py --lat 3.2745 --lon 101.6885 --radius 1000
 # Optional: Offline demo mode (no internet required)
 python run.py --lat 3.5785 --lon 101.7100 --radius 1000 --offline
 ```
+
+
+Data Training:
+
+SUMMARY OF INPUT & OUTPUT:
+
+| Category | Column Name | Role in RF | Unit / Range | Source | What It Represents |
+| --- | --- | --- | --- | --- | --- |
+| Metadata | `sample_id`, `reservoir_name`, `latitude`, `longitude`, `sample_date` | Traceability (not RF feature) | ID / Text / WGS84 / `YYYY-MM-DD` | Field & Lab Log | Links each lab sample to its exact reservoir coordinate and satellite pass (±1–3 days) |
+| Input (`X`) | `B2` | Feature 1 | Reflectance (`0–1`) | Sentinel-2 L2A (10 m) | Blue (490 nm) — sensitive to water colour / CDOM |
+| Input (`X`) | `B3` | Feature 2 | Reflectance (`0–1`) | Sentinel-2 L2A (10 m) | Green (560 nm) — sediment & algae reflectance |
+| Input (`X`) | `B4` | Feature 3 | Reflectance (`0–1`) | Sentinel-2 L2A (10 m) | Red (665 nm) — primary turbidity & TSS predictor |
+| Input (`X`) | `B5` | Feature 4 | Reflectance (`0–1`) | Sentinel-2 L2A (20 m) | Red-Edge 1 (705 nm) — primary Chlorophyll-a predictor |
+| Input (`X`) | `B6`, `B7` | Features 5–6 | Reflectance (`0–1`) | Sentinel-2 L2A (20 m) | Red-Edge 2–3 (740, 783 nm) — high-biomass algae & sediment |
+| Input (`X`) | `B8`, `B8A` | Features 7–8 | Reflectance (`0–1`) | Sentinel-2 L2A (10/20 m) | NIR / Narrow NIR (842, 865 nm) — water masking & heavy TSS |
+| Input (`X`) | `B11`, `B12` | Features 9–10 | Reflectance (`0–1`) | Sentinel-2 L2A (20 m) | SWIR 1–2 (1610, 2190 nm) — land/cloud/surface sheen separation |
+| Input (`X` — Auto) | `NDWI`, `MNDWI` | Features 11–12 | Index (`-1 to 1`) | Auto-computed | Open-water confirmation `(B3-B8)/(B3+B8)` & `(B3-B11)/(B3+B11)` |
+| Input (`X` — Auto) | `NDTI`, `NDCI` | Features 13–14 | Index (`-1 to 1`) | Auto-computed | Turbidity index `(B4-B3)/(B4+B3)` & Chlorophyll index `(B5-B4)/(B5+B4)` |
+| Input (`X` — Auto) | `B4_B3`, `B5_B4`, `B3_B2` | Features 15–17 | Band Ratios | Auto-computed | Red/Green (TSS), Red-Edge/Red (Algae), Green/Blue (Colour/CDOM) |
+| Output (`y`) | `turbidity_ntu` | Target 1 | NTU | Accredited Lab | Water turbidity (RF Regressor 1) |
+| Output (`y`) | `tss_mg_l` | Target 2 | mg/L | Accredited Lab | Total Suspended Solids (RF Regressor 2) |
+| Output (`y`) | `chl_a_ug_l` | Target 3 | µg/L (mg/m³) | Accredited Lab | Chlorophyll-a / algal bloom intensity (RF Regressor 3) |
+| Output (`y`) | `colour_tcu` | Target 4 | TCU | Accredited Lab | Water colour / CDOM proxy (RF Regressor 4) |
+
+INPUTS TAKEN FROM SENTINEL-2:
+
+| Target Column | Unit | Why It Works with Sentinel-2 |
+| --- | --- | --- |
+| `turbidity_ntu` | NTU | Strong optical reflectance in Red (`B4`) & Green (`B3`) |
+| `tss_mg_l` | mg/L | Directly correlates with suspended sediment reflectance (`B4`, `B8`) |
+| `chl_a_ug_l` | µg/L (mg/m³) | Distinct absorption/peak in Red-Edge (`B5`) vs Red (`B4`) |
+| `colour_tcu` | TCU (or CDOM) | Absorbs strongly in Blue (`B2`) vs Green (`B3`) |
+
+ALL OF THE ABOVE NEED REFERENCE SOURCES!!
+
