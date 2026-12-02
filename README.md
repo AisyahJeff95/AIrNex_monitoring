@@ -27,6 +27,14 @@ python run.py --lat 3.2745 --lon 101.6885 --radius 1000
 python run.py --lat 3.5785 --lon 101.7100 --radius 1000 --offline
 ```
 
+Pollution levels we monitor:
+
+| Column | Full Name & Unit | Plain-English Meaning | Type of Pollution It Signals |
+| --- | --- | --- | --- |
+| `turbidity_ntu` | Turbidity (`NTU`) | How cloudy or muddy the water looks | Sediment / muddy runoff (soil erosion, storms, land clearing) |
+| `tss_mg_l` | Total Suspended Solids (`mg/L`) | Actual weight of floating solid particles (silt, clay, mud, debris) per litre of water | Physical sediment load (clogs intakes, raises alum/coagulant cost) |
+| `chl_a_ug_l` | Chlorophyll-a (`µg/L` or `mg/m³`) | Amount of green algal pigment in the water | Algal bloom / nutrient pollution (fertiliser/sewage runoff; causes taste, odour, and toxin risks) |
+| `cdom_a440_m1` | Coloured Dissolved Organic Matter (`m⁻¹` at 440 nm) | Tea-like brownish/yellow organic staining dissolved in water | Organic / peat / wastewater loading (degrades water colour and increases chlorine demand) |
 
 Data Training:
 
