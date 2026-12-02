@@ -1,0 +1,62 @@
+{
+  "system": "AirNex Water Quality Monitoring (Anya Tech)",
+  "location": {
+    "latitude": 3.5785,
+    "longitude": 101.71,
+    "radius_m": 1000.0
+  },
+  "satellite": {
+    "source": "Microsoft Planetary Computer (Real Sentinel-2 L2A)",
+    "scene_id": "S2C_MSIL2A_20261103T032911_R018_T47NRE_20261103T083110",
+    "scene_date": "2026-11-03",
+    "scene_cloud_pct": 19.5,
+    "local_clear_pct": 100.0,
+    "open_water_pixels": 25032,
+    "open_water_area_ha": 250.32
+  },
+  "predictions": {
+    "turbidity_ntu": {
+      "mean": 9.43,
+      "median": 8.98,
+      "p95": 16.62,
+      "min": 3.23,
+      "max": 84.9,
+      "unit": "NTU"
+    },
+    "tss_mg_l": {
+      "mean": 12.77,
+      "median": 11.25,
+      "p95": 26.23,
+      "min": 4.57,
+      "max": 132.48,
+      "unit": "mg/L"
+    },
+    "chl_a_ug_l": {
+      "mean": 5.74,
+      "median": 4.94,
+      "p95": 10.81,
+      "min": 3.02,
+      "max": 37.46,
+      "unit": "ug/L"
+    },
+    "colour_tcu": {
+      "mean": 12.57,
+      "median": 12.35,
+      "p95": 14.45,
+      "min": 9.53,
+      "max": 24.2,
+      "unit": "TCU"
+    }
+  },
+  "risk_zone_breakdown": {
+    "normal_pct": 97.4,
+    "watch_pct": 2.5,
+    "critical_pct": 0.2
+  },
+  "status": {
+    "risk_level": "Normal",
+    "triggers": [],
+    "recommendation": "NORMAL: Raw-water optical indicators within acceptable range; continue routine monitoring."
+  },
+  "report_image": "/Users/drsitiaisyahjaafar/AIrNex_monitoring/outputs/airnex_report_3.5785_101.7100_20261103.png"
+}

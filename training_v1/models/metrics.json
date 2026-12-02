@@ -1,0 +1,110 @@
+{
+  "turbidity_ntu": {
+    "cv_r2": 0.9933,
+    "cv_rmse": 2.1244,
+    "cv_mae": 1.5659,
+    "top_features": [
+      {
+        "feature": "B4",
+        "importance": 0.4305
+      },
+      {
+        "feature": "B3",
+        "importance": 0.1486
+      },
+      {
+        "feature": "B8",
+        "importance": 0.1197
+      },
+      {
+        "feature": "B7",
+        "importance": 0.1083
+      },
+      {
+        "feature": "B8A",
+        "importance": 0.0858
+      }
+    ]
+  },
+  "tss_mg_l": {
+    "cv_r2": 0.9644,
+    "cv_rmse": 7.7252,
+    "cv_mae": 5.2765,
+    "top_features": [
+      {
+        "feature": "B4",
+        "importance": 0.6335
+      },
+      {
+        "feature": "B8",
+        "importance": 0.0957
+      },
+      {
+        "feature": "B7",
+        "importance": 0.068
+      },
+      {
+        "feature": "B3",
+        "importance": 0.0521
+      },
+      {
+        "feature": "B8A",
+        "importance": 0.0483
+      }
+    ]
+  },
+  "chl_a_ug_l": {
+    "cv_r2": 0.9585,
+    "cv_rmse": 3.8169,
+    "cv_mae": 2.8061,
+    "top_features": [
+      {
+        "feature": "B5",
+        "importance": 0.3857
+      },
+      {
+        "feature": "B6",
+        "importance": 0.2218
+      },
+      {
+        "feature": "B7",
+        "importance": 0.1032
+      },
+      {
+        "feature": "B8A",
+        "importance": 0.0683
+      },
+      {
+        "feature": "B3_B2",
+        "importance": 0.0619
+      }
+    ]
+  },
+  "colour_tcu": {
+    "cv_r2": 0.945,
+    "cv_rmse": 4.9885,
+    "cv_mae": 3.9959,
+    "top_features": [
+      {
+        "feature": "B3_B2",
+        "importance": 0.7863
+      },
+      {
+        "feature": "B6",
+        "importance": 0.0767
+      },
+      {
+        "feature": "B3",
+        "importance": 0.0321
+      },
+      {
+        "feature": "B8",
+        "importance": 0.0304
+      },
+      {
+        "feature": "B7",
+        "importance": 0.0179
+      }
+    ]
+  }
+}

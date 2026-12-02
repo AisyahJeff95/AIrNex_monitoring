@@ -1,0 +1,11 @@
+numpy
+pandas
+openpyxl
+scikit-learn
+joblib
+matplotlib
+pystac-client
+planetary-computer
+rasterio
+pyproj
+shapely
